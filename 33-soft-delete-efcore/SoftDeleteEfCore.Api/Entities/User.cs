@@ -9,4 +9,7 @@ public class User : ISoftDeletable
     // Soft Delete properties
     public bool IsDeleted { get; set; }
     public DateTime? DeletedAtUtc { get; set; }
+
+    /// <summary>Indicates whether the user account is active (not soft-deleted).</summary>
+    public bool IsActive => !IsDeleted;
 }
