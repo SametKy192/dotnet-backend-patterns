@@ -12,4 +12,7 @@ public class Product
     public int Stock { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Indicates whether product is in stock and available for purchase.</summary>
+    public bool IsAvailable => IsActive && Stock > 0;
 }
