@@ -31,4 +31,9 @@ public class IdempotencyRecord
     /// Ne kadar süre saklanacak
     /// </summary>
     public DateTime ExpiresAt { get; set; }
+
+    /// <summary>
+    /// Kaydın süresinin dolup dolmadığını döner
+    /// </summary>
+    public bool IsExpired => DateTime.UtcNow >= ExpiresAt;
 }
