@@ -26,4 +26,7 @@ public class PagedResult<T>
 
     /// <summary>Sonraki sayfa var mı</summary>
     public bool HasNextPage => Page < TotalPages;
+
+    /// <summary>Sonucun boş olup olmadığını belirtir</summary>
+    public bool IsEmpty => Items.Count == 0;
 }
