@@ -17,4 +17,7 @@ public static class FeatureNames
 
     /// <summary>Beta kullanıcıları için erken erişim</summary>
     public const string BetaFeature = "BetaFeature";
+
+    /// <summary>Tüm tanımlı feature flag adları listesi</summary>
+    public static readonly IReadOnlyList<string> All = [NewCheckout, AiRecommendations, DarkMode, BetaFeature];
 }
