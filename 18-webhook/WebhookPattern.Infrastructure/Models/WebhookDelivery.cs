@@ -26,4 +26,7 @@ public class WebhookDelivery
     public int AttemptCount { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Gönderimin başarısız sonuçlanıp sonuçlanmadığını döner</summary>
+    public bool IsFailure => !IsSuccess;
 }
