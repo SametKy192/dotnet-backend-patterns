@@ -11,4 +11,7 @@ public class Product
     public decimal Price { get; set; }
     public string CategoryName { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
+
+    /// <summary>Kategori bilgisinin atanıp atanmadığını belirtir</summary>
+    public bool HasCategory => !string.IsNullOrWhiteSpace(CategoryName);
 }
