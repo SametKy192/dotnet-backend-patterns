@@ -24,4 +24,7 @@ public class Product
     /// Navigation property — ürünün etiketleri (many-to-many)
     /// </summary>
     public List<Tag> Tags { get; set; } = new();
+
+    /// <summary>Ürünün herhangi bir etiket içerip içermediğini belirtir</summary>
+    public bool HasTags => Tags.Count > 0;
 }
