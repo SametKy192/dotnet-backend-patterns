@@ -32,4 +32,10 @@ public class RefreshToken
     /// İptal edildi mi — logout için
     /// </summary>
     public bool IsRevoked { get; set; }
+
+    /// <summary>Token'ın süresinin dolup dolmadığını döner</summary>
+    public bool IsExpired => DateTime.UtcNow >= ExpiresAt;
+
+    /// <summary>Token'ın hala geçerli ve kullanılabilir olup olmadığını döner</summary>
+    public bool IsActive => !IsUsed && !IsRevoked && !IsExpired;
 }
