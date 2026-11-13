@@ -24,4 +24,7 @@ public class Product
     /// Oluşturulma tarihi — kayıt eklendiğinde otomatik set edilir
     /// </summary>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Ürünün geçerli bir fiyata sahip olup olmadığını belirtir</summary>
+    public bool HasValidPrice => Price >= 0m;
 }
