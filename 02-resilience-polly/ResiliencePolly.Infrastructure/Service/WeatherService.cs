@@ -27,4 +27,7 @@ public class WeatherService
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync();
     }
+
+    /// <summary>İstemci örneğinin atanıp atanmadığını doğrular</summary>
+    public bool HasValidClient => _httpClient != null;
 }
