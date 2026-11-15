@@ -71,4 +71,7 @@ public class ProductCacheService
     {
         await _cache.RemoveAsync(KeyPrefix + key);
     }
+
+    /// <summary>Tam cache anahtarı formatını döner</summary>
+    public static string FormatKey(string key) => KeyPrefix + key;
 }
