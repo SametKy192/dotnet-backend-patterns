@@ -14,4 +14,7 @@ public class Product : ITenantEntity
     /// Hangi tenant'a ait — SaveChanges'da otomatik set edilir
     /// </summary>
     public string TenantId { get; set; } = string.Empty;
+
+    /// <summary>Ürünün geçerli bir tenant'a atanıp atanmadığını belirtir</summary>
+    public bool HasTenant => !string.IsNullOrWhiteSpace(TenantId);
 }
