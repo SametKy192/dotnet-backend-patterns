@@ -28,4 +28,8 @@ public class ProductsController : ControllerBase
 
         return Ok(products);
     }
+
+    /// <summary>V1 API versiyon numarasını döner</summary>
+    [HttpGet("version")]
+    public IActionResult GetVersion() => Ok(new { Version = "1.0" });
 }
