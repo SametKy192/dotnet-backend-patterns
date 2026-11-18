@@ -57,4 +57,12 @@ public class ProductsController : ControllerBase
     {
         return Ok(new { Status = "Healthy" });
     }
+
+    /// <summary>Aktif rate limiting politikaları listesini döner</summary>
+    [HttpGet("policies")]
+    [DisableRateLimiting]
+    public IActionResult GetPolicies()
+    {
+        return Ok(new[] { "fixed", "sliding", "token" });
+    }
 }
