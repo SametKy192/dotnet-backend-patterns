@@ -25,6 +25,11 @@ public class EmailController : ControllerBase
     [HttpPost]
     public IActionResult Send([FromBody] string email)
     {
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return BadRequest(new { Message = "Email adresi boş olamaz." });
+        }
+
         // Kuyruğa ekle ve hemen dön — kullanıcıyı beklettirme
         _queue.Enqueue(email);
 
