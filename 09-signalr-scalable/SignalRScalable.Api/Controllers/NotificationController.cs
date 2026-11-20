@@ -29,6 +29,11 @@ public class NotificationController : ControllerBase
     [HttpPost("broadcast")]
     public async Task<IActionResult> Broadcast([FromBody] string message)
     {
+        if (string.IsNullOrWhiteSpace(message))
+        {
+            return BadRequest(new { Message = "Mesaj içeriği boş olamaz." });
+        }
+
         await _hubContext.Clients.All.SendAsync("ReceiveMessage", message);
         return Ok(new { Message = "Broadcast gönderildi", Content = message });
     }
@@ -40,6 +45,11 @@ public class NotificationController : ControllerBase
     [HttpPost("group/{groupName}")]
     public async Task<IActionResult> SendToGroup(string groupName, [FromBody] string message)
     {
+        if (string.IsNullOrWhiteSpace(groupName) || string.IsNullOrWhiteSpace(message))
+        {
+            return BadRequest(new { Message = "Grup adı ve mesaj içeriği zorunludur." });
+        }
+
         await _hubContext.Clients.Group(groupName).SendAsync("ReceiveMessage", message);
         return Ok(new { Message = $"Gruba gönderildi: {groupName}", Content = message });
     }
