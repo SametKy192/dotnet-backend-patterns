@@ -52,4 +52,7 @@ public class Product
         Name = name;
         Price = price;
     }
+
+    /// <summary>Ürünün geçerli bir fiyata sahip olup olmadığını belirtir</summary>
+    public bool HasValidPrice => Price > 0m;
 }
