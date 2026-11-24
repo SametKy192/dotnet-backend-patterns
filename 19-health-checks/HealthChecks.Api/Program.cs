@@ -64,4 +64,7 @@ app.MapHealthChecks("/health/critical", new HealthCheckOptions
 // Health Checks UI dashboard
 app.MapHealthChecksUI(options => options.UIPath = "/health-ui");
 
+// Basit canlılık (liveness) probe endpoint'i
+app.MapGet("/health/live", () => Results.Ok(new { Status = "Healthy" }));
+
 app.Run();
