@@ -17,4 +17,7 @@ public record OrderCreatedEvent
 
     /// <summary>Event zamanı</summary>
     public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+
+    /// <summary>Sipariş tutarının geçerli olup olmadığını doğrular</summary>
+    public bool HasValidAmount => TotalAmount >= 0m;
 }
