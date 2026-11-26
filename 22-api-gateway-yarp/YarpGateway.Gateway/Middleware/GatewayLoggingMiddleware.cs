@@ -35,4 +35,7 @@ public class GatewayLoggingMiddleware
             context.Response.StatusCode,
             stopwatch.ElapsedMilliseconds);
     }
+
+    /// <summary>İstek loglama durumunu kontrol eden yardımcı</summary>
+    public bool HasLogger => _logger != null;
 }
