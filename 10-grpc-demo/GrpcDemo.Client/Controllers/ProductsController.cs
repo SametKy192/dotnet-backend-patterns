@@ -65,4 +65,12 @@ public class ProductsController : ControllerBase
 
         return Ok(products);
     }
+
+    /// <summary>Server adresinin tanımlı olup olmadığını döner</summary>
+    [HttpGet("server-info")]
+    public IActionResult GetServerInfo()
+    {
+        var server = _configuration["GrpcServer"] ?? "http://localhost:5200";
+        return Ok(new { GrpcServer = server });
+    }
 }
