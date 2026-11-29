@@ -7,4 +7,7 @@ public class Order
     public int Quantity { get; set; }
     public decimal TotalAmount { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Indicates whether the order has a valid positive quantity and non-negative total.</summary>
+    public bool IsValid => Quantity > 0 && TotalAmount >= 0m;
 }
