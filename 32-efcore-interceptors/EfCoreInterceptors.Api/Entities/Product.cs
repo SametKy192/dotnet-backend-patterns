@@ -11,4 +11,7 @@ public class Product : IAuditable
     public string? CreatedBy { get; set; }
     public DateTime? LastModifiedAtUtc { get; set; }
     public string? LastModifiedBy { get; set; }
+
+    /// <summary>Indicates whether the product has been modified since creation.</summary>
+    public bool HasBeenModified => LastModifiedAtUtc.HasValue;
 }
