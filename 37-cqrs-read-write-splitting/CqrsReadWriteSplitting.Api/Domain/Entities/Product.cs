@@ -7,6 +7,9 @@ public class Product
     public decimal Price { get; private set; }
     public int Stock { get; private set; }
 
+    /// <summary>Indicates whether the product currently has available stock.</summary>
+    public bool InStock => Stock > 0;
+
     // Required by EF Core
     private Product()
     {
