@@ -9,6 +9,9 @@ public class Product : Entity
     public string Name { get; private set; }
     public decimal Price { get; private set; }
 
+    /// <summary>Indicates whether the product has a positive price.</summary>
+    public bool HasValidPrice => Price > 0m;
+
     public Product(int id, string name, decimal price)
     {
         Id = id;
